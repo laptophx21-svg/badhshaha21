@@ -1,0 +1,97 @@
+
+Q1
+
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <time.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+
+int main()
+{
+    char fname[100];
+    struct stat buffer;
+    int flag;
+
+    printf("\nEnter the file name to check:\n");
+    scanf("%s", fname);
+
+    flag = stat(fname, &buffer);
+
+    if (flag == 0)
+    {
+        printf("File exists\n");
+        printf("inode = %ld\n", buffer.st_ino);
+        printf("File size = %ld\n", buffer.st_size);
+        printf("No. of links to the file = %ld\n", buffer.st_nlink);
+
+        printf("Last access time: %s", ctime(&buffer.st_atime));
+        printf("Last modified time: %s", ctime(&buffer.st_mtime));
+
+        printf("\nPermissions for file:\n");
+
+        if (buffer.st_mode & S_IWUSR)
+            printf("\tWrite");
+
+        if (buffer.st_mode & S_IRUSR)
+            printf("\tRead");
+
+        if (buffer.st_mode & S_IXUSR)
+            printf("\tExecute");
+
+        if (S_ISDIR(buffer.st_mode))
+            printf("\nType of file is directory\n");
+
+        else if (S_ISREG(buffer.st_mode))
+            printf("\nType of file is regular file\n");
+
+        else
+            printf("\nOther than directory or regular file\n");
+    }
+    else
+    {
+        printf("File does not exist\n");
+    }
+
+    return 0;
+}
+
+
+Q2
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <signal.h>
+#include <unistd.h>
+
+int sigint_count = 0;
+
+void handle_sigint(int sig)
+{
+    sigint_count++;
+
+    if (sigint_count == 1)
+    {
+        printf("\nCaught SIGINT (Ctrl-C) for the first time! Press Ctrl-C again to exit\n");
+    }
+    else
+    {
+        printf("\nExiting program after second SIGINT (Ctrl-C).\n");
+        exit(0);
+    }
+}
+
+int main()
+{
+    signal(SIGINT, handle_sigint);
+
+    printf("Press Ctrl-C to test signal handling\n");
+
+    while (1)
+    {
+        pause();
+    }
+
+    return 0;
+}

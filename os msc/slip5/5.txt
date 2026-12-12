@@ -1,0 +1,92 @@
+Q1
+
+#include <stdio.h>
+#include <dirent.h>
+
+int main()
+{
+    DIR *dir;
+    struct dirent *ent;
+    int count = 0;
+
+    dir = opendir(".");
+
+    if (dir == NULL)
+    {
+        printf("Unable to open directory\n");
+        return 1;
+    }
+
+    printf("Files in current directory:\n");
+
+    while ((ent = readdir(dir)) != NULL)
+    {
+        if (ent->d_name[0] != '.')
+        {
+            printf("%s\n", ent->d_name);
+            count++;
+        }
+    }
+
+    printf("\nNumber of files = %d\n", count);
+
+    closedir(dir);
+
+    return 0;
+}
+
+
+
+Q2
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main()
+{
+    int pipe1[2];
+    int flag;
+    int pid;
+
+    char pipeMsg1[20] = "Hello World";
+    char pipeMsg2[20] = "Hello SPPU";
+    char pipeMsg3[20] = "Linux is Funny";
+
+    char readMsg1[20], readMsg2[20], readMsg3[20];
+
+    flag = pipe(pipe1);
+
+    if (flag == -1)
+    {
+        printf("Unable to create pipe\n");
+        return 1;
+    }
+
+    pid = fork();
+
+    if (pid == 0)
+    {
+        close(pipe1[0]);
+
+        write(pipe1[1], pipeMsg1, sizeof(pipeMsg1));
+        write(pipe1[1], pipeMsg2, sizeof(pipeMsg2));
+        write(pipe1[1], pipeMsg3, sizeof(pipeMsg3));
+    }
+    else
+    {
+        close(pipe1[1]);
+
+        printf("Parent reading from child messages are:\n");
+
+        read(pipe1[0], readMsg1, sizeof(readMsg1));
+        printf("%s\n", readMsg1);
+
+        read(pipe1[0], readMsg2, sizeof(readMsg2));
+        printf("%s\n", readMsg2);
+
+        read(pipe1[0], readMsg3, sizeof(readMsg3));
+        printf("%s\n", readMsg3);
+    }
+
+    return 0;
+}
