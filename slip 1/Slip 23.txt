@@ -1,0 +1,40 @@
+Slip 23
+Q.1) Write a Program to Implement Tower of Hanoi using Python.
+(Taken directly from Notebook Page 9, Slip 16, 23)
+def toh(n, source, destination, auxiliary):
+    if n == 1:
+        print("Move disk 1 from source", source, "to destination", destination)
+        return
+    toh(n - 1, source, auxiliary, destination)
+    print("Move disk", n, "from source", source, "to destination", destination)
+    toh(n - 1, auxiliary, destination, source)
+
+n = 3
+toh(n, 'A', 'B', 'C')
+
+Q.2) Write a Python program for the following Cryptarithmetic problems: SEND + MORE = MONEY
+(Taken directly from Notebook Page 20, Slip 23)
+from itertools import permutations
+
+def solve_cryptarithmetic(equation):
+    unique_letters = set("".join(equation))
+    if len(unique_letters) > 10:
+        return "Invalid equation: More than 10 unique letters."
+    for perm in permutations(range(10), len(unique_letters)):
+        mapping = dict(zip(unique_letters, perm))
+        if sum(mapping[letter] * 10**i for i, letter in enumerate(equation[0][::-1])) + \
+           sum(mapping[letter] * 10**i for i, letter in enumerate(equation[1][::-1])) == \
+           sum(mapping[letter] * 10**i for i, letter in enumerate(equation[2][::-1])):
+            return {letter: mapping[letter] for letter in unique_letters}
+    return "No solution found."
+
+if __name__ == "__main__":
+    equation = ["SEND", "MORE", "MONEY"]
+    solution = solve_cryptarithmetic(equation)
+    if isinstance(solution, dict):
+        print("Solution found!")
+        for letter, value in solution.items():
+            print(f"{letter} : {value}")
+    else:
+        print(solution)
+

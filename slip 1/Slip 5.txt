@@ -1,0 +1,51 @@
+Slip 5
+
+Q.1) Write a python program to implement Lemmatization using NLTK
+(Taken directly from Notebook Page 31)
+import nltk
+from nltk.stem import WordNetLemmatizer
+from nltk.tokenize import word_tokenize
+
+nltk.download("punkt")
+nltk.download("wordnet")
+
+text = "The children are playing with the toys and the cats are running fast"
+lemmatizer = WordNetLemmatizer()
+words = word_tokenize(text)
+lemmatized = [lemmatizer.lemmatize(w) for w in words]
+
+print("Original:", text)
+print("Lemmatized:", " ".join(lemmatized))
+
+Q.2) Write a Python program to implement Breadth First Search algorithm. Refer the following graph as an Input for the program. [Initial node = 1, Goal node = 8]
+(Taken directly from Notebook Page 16-17, Slip 5)
+graph = {
+    1: [2, 4],
+    2: [3],
+    3: [4, 5, 6],
+    4: [2],
+    5: [7, 8],
+    6: [8],
+    7: [8],
+    8: []
+}
+
+visited = []
+
+def bfs(visited, graph, node, goal):
+    queue = []
+    queue.append(node)
+    while queue:
+        s = queue.pop(0)
+        if s not in visited:
+            visited.append(s)
+            print(s)
+            if s == goal:
+                return True
+            for neighbour in graph[s]:
+                queue.append(neighbour)
+    return False
+
+print("Path found by BFS:")
+bfs(visited, graph, 1, 8)
+

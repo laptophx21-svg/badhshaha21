@@ -1,0 +1,70 @@
+Slip 17
+Q.1) Python program that demonstrates the hill climbing algorithm to find the maximum of a mathematical function.
+def f(x):
+    return -x**2 + 4*x
+
+def hill_climbing(start_x, step_size=0.1, max_iterations=100):
+    current_x = start_x
+    current_val = f(current_x)
+
+    for i in range(max_iterations):
+        next_right = current_x + step_size
+        next_left = current_x - step_size
+
+        val_right = f(next_right)
+        val_left = f(next_left)
+
+        if val_right > current_val and val_right >= val_left:
+            current_x = next_right
+            current_val = val_right
+        elif val_left > current_val and val_left > val_right:
+            current_x = next_left
+            current_val = val_left
+        else:
+            break
+
+    return current_x, current_val
+
+if __name__ == "__main__":
+    start = float(input("Enter starting value of x: "))
+    best_x, max_val = hill_climbing(start)
+    print("Maximum value found at x =", round(best_x, 2))
+    print("Maximum value f(x) =", round(max_val, 2))
+
+Q.2) Write a Python program to implement A algorithm. Refer the following graph as an Input for the program. [Start vertex is A and Goal Vertex is G]*
+(Using the exact astar program structure from Notebook Page 32, updated with the graph and edge costs from Slip 17)
+import heapq
+
+graph = {
+    'A': [('B', 4), ('C', 3)],
+    'B': [('F', 5), ('E', 12)],
+    'C': [('E', 10), ('D', 7)],
+    'D': [('E', 2)],
+    'E': [('G', 5)],
+    'F': [('G', 16)],
+    'G': []
+}
+
+h = {
+    'A': 14,
+    'B': 11,
+    'C': 12,
+    'D': 18,
+    'E': 9,
+    'F': 14,
+    'G': 0
+}
+
+def astar(start, goal):
+    pq = [(h[start], 0, start, [start])]
+    while pq:
+        f, g, node, path = heapq.heappop(pq)
+        if node == goal:
+            return path, g
+        for neigh, cost in graph[node]:
+            g2 = g + cost
+            f2 = g2 + h[neigh]
+            heapq.heappush(pq, (f2, g2, neigh, path + [neigh]))
+
+path, cost = astar('A', 'G')
+print("Path:", path, "Cost:", cost)

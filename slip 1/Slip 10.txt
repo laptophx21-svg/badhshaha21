@@ -1,0 +1,56 @@
+Slip 10
+Q.1) Write Python program to implement crypt arithmetic problem: TWO + TWO = FOUR
+(Taken directly from Notebook Page 18, Slip 10)
+from itertools import permutations
+
+def solve_cryptarithmetic(equation):
+    unique_letters = set("".join(equation))
+    if len(unique_letters) > 10:
+        return "Invalid equation: More than 10 unique letters."
+    for perm in permutations(range(10), len(unique_letters)):
+        mapping = dict(zip(unique_letters, perm))
+        if sum(mapping[letter] * 10**i for i, letter in enumerate(equation[0][::-1])) + \
+           sum(mapping[letter] * 10**i for i, letter in enumerate(equation[1][::-1])) == \
+           sum(mapping[letter] * 10**i for i, letter in enumerate(equation[2][::-1])):
+            return {letter: mapping[letter] for letter in unique_letters}
+    return "No solution found."
+
+if __name__ == "__main__":
+    equation = ["TWO", "TWO", "FOUR"]
+    solution = solve_cryptarithmetic(equation)
+    if isinstance(solution, dict):
+        print("Solution found:")
+        for letter, value in solution.items():
+            print(f"{letter} : {value}")
+    else:
+        print(solution)
+
+Q.2) Write a Python program to implement Simple Chatbot.
+(Taken directly from Notebook Page 6-7, Slip 7, 10, 22)
+import random
+
+def simple_chatbot():
+    print("Hello! I am a simple chatbot. Type 'exit' to end the chatbot")
+    while True:
+        user_input = input("You: ")
+        if user_input.lower() == 'exit':
+            print("Goodbye!")
+            break
+        if "hello" in user_input.lower():
+            print("Chatbot: Hi there!")
+        elif "how are you" in user_input.lower():
+            print("Chatbot: I am just a program, but I am doing well. Thanks for asking!")
+        elif "what is your name" in user_input.lower():
+            print("Chatbot: My name is Chatbot. Nice to meet you!")
+        else:
+            responses = ["I don't understand your language",
+                         "Tell me more",
+                         "How can I explain?"]
+            random_response = random.choice(responses)
+            print(f"Chatbot: {random_response}")
+
+if __name__ == "__main__":
+    simple_chatbot()
+
+
+
